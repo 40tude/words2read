@@ -2,13 +2,22 @@
 * This is a tool for my blog ([40tude.fr](https://www.40tude.fr/))
 * It evaluates, in a markdown file, the number of words which will be read once the post (in .md format) is converted into html (think about Jekyll for GitHub for example)
 * Can help to decide if it is time to split the post in 2
-* Basically the app opens the markdown file then it remove
-    * code section
-    * comments
-    * front matter
-    * ...
-    * Count the remaining words
-    * If the count is above the limit (3_000) then the first string after the limit is displayed. This helps to find it later.
+* Basically the app opens the markdown file, removes what the reader will not read, then counts the remaining words
+* If the count is above the limit (3_000) then the first string after the limit is displayed. This helps to find it later.
+
+### What is removed
+* Front matter (only at the start of the file)
+* HTML comments
+* Code blocks (fenced, also indented) and inline code
+* Markdown images `![alt](path)`
+* `<img>` and `<iframe>` tags, even when their attributes span several lines: `alt` and video `title` are not counted
+* Other HTML tags (the tag only, its text content is kept)
+* Kramdown IAL `{: ...}`, Liquid tags `{% ... %}`, footnote markers, blockquote markers, tables, horizontal rules
+
+### What is counted
+* Plain text
+* Link text (the URL is dropped)
+* `<figcaption>` text
 
 
 
@@ -33,7 +42,13 @@ cargo uninstall words2read
 ```
 
 ## During development
-* `cargo run --my_file.md`
+* `cargo run -- my_file.md`
+
+## Tests
+```powershell
+cargo test
+```
+Unit tests live at the bottom of `src/main.rs`.
 
 
 
